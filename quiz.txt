@@ -1,0 +1,6 @@
+What is 2 + 2?|4|3|5|6
+What color is the sky?|blue|red|green|yellow
+What is the capital of France?|Paris|London|Berlin|Madrid
+How many continents are there?|7|5|6|8
+What is the largest planet?|Jupiter|Saturn|Mars|Earth
+What language is taught is APCSA?|Python|Java|C++|C#

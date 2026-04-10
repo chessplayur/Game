@@ -1,6 +1,16 @@
-What is 2 + 2?|4|3|5|6
-What color is the sky?|blue|red|green|yellow
-What is the capital of France?|Paris|London|Berlin|Madrid
-How many continents are there?|7|5|6|8
-What is the largest planet?|Jupiter|Saturn|Mars|Earth
-What language is taught is APCSA?|Python|Java|C++|C#
+What keyword is used to create a class in Java?|class|method|object|int
+Which method is the starting point of a Java program?|main|start|run|init
+What symbol ends a statement in Java?|;|.|:|,
+What type is used for whole numbers?|int|double|String|boolean
+What type is used for true/false values?|boolean|int|String|double
+What language is taught in APCSA?|Java|Python|C++|C#
+Which loop repeats while a condition is true?|while|if|switch|return
+Which loop is best when you know the number of iterations?|for|while|if|do
+What does an if statement do?|checks a condition|loops forever|prints output|ends program
+What keyword is used for another condition?|else if|repeat|case|break
+What does == check?|equality|assignment|addition|subtraction
+What stores a value in Java?|variable|loop|class|method
+Which type stores decimal numbers?|double|int|boolean|char
+Which type stores text?|String|int|double|boolean
+What is the value of 5 % 2?|1|2|0|5
+What does = mean in Java?|assign value|compare values|add numbers|subtract numbers

@@ -54,6 +54,8 @@ public class GameGUI extends JComponent implements KeyListener
   private boolean atPrize;
   private Point playerLoc;
   private int playerSteps;
+  private int lastMoveX = 0;
+  private int lastMoveY = 0;
 
   // walls, player level, and prizes
   private int numWalls = 8;
@@ -195,27 +197,48 @@ public class GameGUI extends JComponent implements KeyListener
     if (e.getKeyCode() == KeyEvent.VK_H)
     {
       String msg = "Move player: arrows or WASD keys\n" + 
+      "Jump over wall: space\n" +
       "Pickup prize: p\n" +
       "Quit: q\n" +
       "Help: h\n";
       showMessage(msg);
     }
+
+    if (e.getKeyCode() == KeyEvent.VK_SPACE)
+    {
+      if (lastMoveX == 0 && lastMoveY == 0)
+      {
+        showMessage("No jump direction set. Use arrow keys or WASD first.");
+      }
+      else
+      {
+        score += jumpPlayer(lastMoveX, lastMoveY);
+      }
+    }
     
     // Arrow and WASD keys: moved down, up, left or right
     if (e.getKeyCode() == KeyEvent.VK_DOWN || e.getKeyCode() == KeyEvent.VK_S )
     {
+      lastMoveX = 0;
+      lastMoveY = MOVE;
       score += movePlayer(0, MOVE);
     }
     if (e.getKeyCode() == KeyEvent.VK_UP || e.getKeyCode() == KeyEvent.VK_W)
     {
+      lastMoveX = 0;
+      lastMoveY = -MOVE;
       score += movePlayer(0, -MOVE);
     }
     if (e.getKeyCode() == KeyEvent.VK_LEFT || e.getKeyCode() == KeyEvent.VK_A)
     {
+      lastMoveX = -MOVE;
+      lastMoveY = 0;
       score += movePlayer(-MOVE, 0);
     }
     if (e.getKeyCode() == KeyEvent.VK_RIGHT || e.getKeyCode() == KeyEvent.VK_D)
     {
+      lastMoveX = MOVE;
+      lastMoveY = 0;
       score += movePlayer(MOVE, 0);
     }
   } 
@@ -332,6 +355,89 @@ public class GameGUI extends JComponent implements KeyListener
       currX += incrx;
       currY += incry;
       repaint();   
+      return goodMove;
+  }
+
+  /**
+   * Check whether a wall blocks movement from a starting point by the requested increment.
+   */
+  private boolean isWallBetween(int startX, int startY, int incrx, int incry)
+  {
+      int newX = startX + incrx;
+      int newY = startY + incry;
+
+      for (Rectangle r: walls)
+      {
+        int startWX = (int)r.getX();
+        int endWX = startWX + (int)r.getWidth();
+        int startWY = (int)r.getY();
+        int endWY = startWY + (int)r.getHeight();
+
+        if ((incrx > 0) && (startX <= startWX) && (startWX <= newX) && (startY >= startWY) && (startY <= endWY))
+        {
+          return true;
+        }
+        else if ((incrx < 0) && (startX >= startWX) && (startWX >= newX) && (startY >= startWY) && (startY <= endWY))
+        {
+          return true;
+        }
+        else if ((incry > 0) && (startY <= startWY && startWY <= newY && startX >= startWX && startX <= endWX))
+        {
+          return true;
+        }
+        else if ((incry < 0) && (startY >= startWY) && (startWY >= newY) && (startX >= startWX) && (startX <= endWX))
+        {
+          return true;
+        }
+      }
+      return false;
+  }
+
+  /**
+   * Returns true if the given point lies inside any wall.
+   */
+  private boolean isPointInWall(int x, int y)
+  {
+      for (Rectangle r: walls)
+      {
+        if (r.contains(x, y))
+        {
+          return true;
+        }
+      }
+      return false;
+  }
+
+  /**
+   * Attempt to jump over a wall in the last move direction.
+   */
+  private int jumpPlayer(int incrx, int incry)
+  {
+      int landX = currX + 2 * incrx;
+      int landY = currY + 2 * incry;
+
+      if ((landX < 0 || landX > WIDTH-SPACE_SIZE) || (landY < 0 || landY > HEIGHT-SPACE_SIZE))
+      {
+        showMessage("You have tried to jump off the grid!");
+        return -offGridVal;
+      }
+
+      if (!isWallBetween(currX, currY, incrx, incry))
+      {
+        showMessage("There is no wall to jump over.");
+        return -hitWallVal;
+      }
+
+      if (isPointInWall(landX, landY) || isWallBetween(currX + incrx, currY + incry, incrx, incry))
+      {
+        showMessage("You cannot land there after jumping.");
+        return -hitWallVal;
+      }
+
+      playerSteps++;
+      currX = landX;
+      currY = landY;
+      repaint();
       return goodMove;
   }
 
